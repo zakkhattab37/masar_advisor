@@ -1,0 +1,118 @@
+/* Footer Component Styles */
+.main-footer {
+  background: #f8f9fa;
+  border-top: 1px solid #e0e0e0;
+  margin-top: 3rem;
+  margin-left: 0;
+  width: 100%;
+  max-width: 100%;
+  transform: translateX(0);
+  transition: 
+    margin-left 0.35s cubic-bezier(0.4, 0, 0.6, 1),
+    width 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    max-width 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.3s cubic-bezier(0.4, 0, 0.6, 1);
+  will-change: margin-left, width, max-width, transform;
+}
+
+/* Footer with sidebar open */
+.main-footer.with-sidebar {
+  margin-left: 207px;
+  width: auto;
+  max-width: none;
+  transition: 
+    margin-left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s,
+    max-width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s,
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: translateX(0);
+  will-change: margin-left, width, max-width, transform;
+}
+
+.footer-logo {
+  height: 60px;
+  width: auto;
+}
+
+.footer-logo-text {
+  height: 35px;
+  width: auto;
+}
+
+.footer-tagline {
+  color: var(--color-blue-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.footer-description {
+  color: #6c757d;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  max-width: 350px;
+}
+
+.footer-heading {
+  font-weight: 700;
+  color: #212529;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 0.75rem;
+}
+
+.footer-links a {
+  color: #6c757d;
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: color 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-links a:hover {
+  color: var(--color-blue-primary);
+}
+
+.status-badge {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: #e9ecef;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.status-badge.online {
+  background: #d4edda;
+  color: #155724;
+}
+
+.footer-bottom {
+  border-top: 1px solid #dee2e6;
+  padding: 1rem 0;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.footer-bottom p {
+  color: #6c757d;
+  font-size: 0.875rem;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .footer-description {
+    max-width: 100%;
+  }
+}
