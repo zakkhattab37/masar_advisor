@@ -94,8 +94,8 @@
 }
 
 .status-badge.online {
-  background: #d4edda;
-  color: #155724;
+  background: rgba(60, 156, 92, 0.1);
+  color: var(--color-green);
 }
 
 .footer-bottom {

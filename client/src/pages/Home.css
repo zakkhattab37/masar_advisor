@@ -245,7 +245,7 @@
   border: none;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-  background: #1565C0;
+  background: var(--color-blue-secondary);
   color: white;
 }
 
@@ -283,3 +283,250 @@
     font-size: 1.75rem;
   }
 }
+
+/* ── GPS Button ────────────────────────── */
+.gps-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  background: #e8f1fd;
+  border: 1.5px solid #1C74E9;
+  color: #1C74E9;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gps-btn:hover:not(:disabled) {
+  background: #1C74E9;
+  color: white;
+}
+
+.gps-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ── Swap inline button ─────────────────── */
+.swap-inline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid #e0e0e0;
+  background: white;
+  color: #1C74E9;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.swap-inline-btn:hover {
+  background: #1C74E9;
+  color: white;
+  border-color: #1C74E9;
+  transform: rotate(180deg);
+  box-shadow: 0 4px 12px rgba(28,116,233,0.3);
+}
+
+/* ── Mode badge ─────────────────────────── */
+.mode-badge {
+  padding: 0.4rem 0.85rem !important;
+  border-radius: 20px !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  border: 1px solid transparent !important;
+}
+
+/* ── Suggestions card text overrides ───────*/
+.suggestions-card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  background: #1C74E9 !important;
+  color: white;
+}
+
+.suggestions-card h6,
+.suggestions-card .small {
+  color: white;
+}
+
+.suggestions-card .text-muted {
+  color: rgba(255,255,255,0.7) !important;
+}
+
+.suggestions-card .btn-outline-primary {
+  border-color: white !important;
+  color: white !important;
+  background: transparent !important;
+}
+
+.suggestions-card .btn-outline-primary:hover {
+  background: white !important;
+  color: #1C74E9 !important;
+}
+
+.suggestions-card .btn-outline-secondary {
+  border-color: rgba(255,255,255,0.5) !important;
+  color: white !important;
+  background: transparent !important;
+}
+
+.suggestions-card .btn-outline-secondary:hover {
+  background: rgba(255,255,255,0.2) !important;
+}
+
+/* ── Route Result ───────────────────────── */
+.route-result {
+  margin-top: 1.5rem;
+  background: linear-gradient(135deg, #f0f7ff, #e8f5ee);
+  border-radius: 12px;
+  padding: 1.25rem;
+  border: 1px solid rgba(28,116,233,0.15);
+}
+
+.route-result__header {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 0.75rem;
+}
+
+.route-result__stats {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.route-stat {
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.route-result__address {
+  margin-bottom: 1rem;
+  font-size: 0.82rem;
+}
+
+.route-steps {
+  border-top: 1px solid rgba(28,116,233,0.1);
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.route-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: #444;
+}
+
+.route-step__num {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  background: #1C74E9;
+  color: white;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.route-step__text {
+  flex: 1;
+  line-height: 1.45;
+}
+
+.route-step__dur {
+  color: #888;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+/* ── Fare Table ─────────────────────────── */
+.fare-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.fare-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  padding: 0.4rem 0.6rem;
+  background: rgba(255,255,255,0.15);
+  border-radius: 8px;
+}
+
+.fare-row span {
+  flex: 1;
+  color: rgba(255,255,255,0.9);
+}
+
+.fare-row strong {
+  color: white;
+}
+
+/* ── Autocomplete input fix ─────────────── */
+.pac-container {
+  border-radius: 10px !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12) !important;
+  border: 1px solid rgba(28,116,233,0.2) !important;
+  margin-top: 4px !important;
+  font-family: 'Inter', sans-serif !important;
+  z-index: 9999 !important;
+}
+
+.pac-item {
+  padding: 0.5rem 1rem !important;
+  cursor: pointer;
+  font-size: 0.9rem !important;
+}
+
+.pac-item:hover {
+  background: #f0f5ff !important;
+}
+
+.pac-item-selected,
+.pac-item-selected:hover {
+  background: #e8f1fd !important;
+}
+
+/* fix Autocomplete wrapper div */
+.input-with-icon > div {
+  display: block !important;
+  width: 100% !important;
+}
+
+.input-with-icon > div > input {
+  width: 100%;
+  padding-left: 3rem !important;
+  border-radius: 8px !important;
+  border: 1.5px solid #ddd !important;
+  height: 50px !important;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+
+.input-with-icon > div > input:focus {
+  border-color: #1C74E9 !important;
+  box-shadow: 0 0 0 3px rgba(28,116,233,0.1) !important;
+}
+

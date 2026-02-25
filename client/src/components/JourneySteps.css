@@ -1,0 +1,92 @@
+.journey-steps {
+  margin-top: 1.5rem;
+}
+
+.journey-steps__title {
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.journey-steps__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Each step row */
+.journey-step {
+  display: flex;
+  gap: 1rem;
+  position: relative;
+}
+
+/* Connector column */
+.journey-step__connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 36px;
+  flex-shrink: 0;
+}
+
+.journey-step__icon-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.journey-step__line {
+  flex: 1;
+  width: 2px;
+  background: #e0e0e0;
+  margin: 4px 0;
+  min-height: 20px;
+}
+
+/* Content column */
+.journey-step__content {
+  padding-bottom: 1.25rem;
+  flex: 1;
+}
+
+.journey-step__action {
+  margin-bottom: 0.3rem;
+}
+
+.journey-step__type-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.journey-step__description {
+  font-size: 0.95rem;
+  color: #222;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.journey-step__line-info {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.journey-step__stops {
+  font-size: 0.82rem;
+  color: #888;
+  margin-top: 0.1rem;
+}

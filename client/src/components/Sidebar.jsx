@@ -1,43 +1,46 @@
 import { Link, useLocation } from 'react-router-dom'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faHome, faRoute, faMapMarkerAlt, faMapMarkedAlt, faShieldAlt
+} from '@fortawesome/free-solid-svg-icons'
 import homeLogo from '../assets/images/home_logo.svg'
 import './Sidebar.css'
 
 function Sidebar({ sidebarOpen }) {
   const location = useLocation()
-  
-  // Helper function to check if link is active
+
   const isActive = (path) => {
-    if (path === '/') {
-      return location.pathname === '/'
-    }
+    if (path === '/') return location.pathname === '/'
     return location.pathname.startsWith(path)
   }
+
+  const sidebarItems = [
+    { path: '/',             label: 'Home',          icon: faHome,         svgIcon: true },
+    { path: '/route-search', label: 'Route Search',  icon: faRoute,        svgIcon: false },
+    { path: '/saved-places', label: 'Saved Places',  icon: faMapMarkerAlt, svgIcon: false },
+    { path: '/maps-network', label: 'Maps & Network',icon: faMapMarkedAlt, svgIcon: false },
+    { path: '/admin-login',  label: 'Admin Panel',   icon: faShieldAlt,    svgIcon: false },
+  ]
 
   return (
     <div className={`sidebar-col ${sidebarOpen ? 'show' : 'hide'}`}>
       <div className="sidebar">
-        <Link to="/" className={`sidebar-item ${isActive('/') ? 'active' : ''}`}>
-          <span className="icon">
-            <img src={homeLogo} alt="home_logo" />
-          </span>
-          <span>Home</span>
-        </Link>
-        <Link to="/saved-places" className={`sidebar-item ${isActive('/saved-places') ? 'active' : ''}`}>
-          <span className="icon">📍</span>
-          <span>Saved Places</span>
-        </Link>
-        <Link to="/maps-network" className={`sidebar-item ${isActive('/maps-network') ? 'active' : ''}`}>
-          <span className="icon">🔍</span>
-          <span>Route Search</span>
-        </Link>
-        <Link to="/empty-route" className={`sidebar-item ${isActive('/empty-route') ? 'active' : ''}`}>
-          <span className="icon">🚦</span>
-          <span>Traffic status</span>
-        </Link>
-        <Link to="/admin" className={`sidebar-item ${isActive('/admin') ? 'active' : ''}`}>
-          <span className="icon">👤</span>
-          <span>Admin Panel</span>
-        </Link>
+        {sidebarItems.map((item) => (
+          <Link
+            key={item.path}
+            to={item.path}
+            className={`sidebar-item ${isActive(item.path) ? 'active' : ''}`}
+          >
+            <span className="icon">
+              {item.path === '/' ? (
+                <img src={homeLogo} alt="home" />
+              ) : (
+                <FontAwesomeIcon icon={item.icon} />
+              )}
+            </span>
+            <span>{item.label}</span>
+          </Link>
+        ))}
       </div>
     </div>
   )

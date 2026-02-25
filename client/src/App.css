@@ -24,7 +24,7 @@
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(104, 209, 233, 0.3);
+  box-shadow: 0 8px 20px rgba(28, 116, 233, 0.3);
 }
 
 .page-container {
@@ -56,6 +56,6 @@
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 24px rgba(104, 209, 233, 0.15);
+  box-shadow: 0 12px 24px rgba(28, 116, 233, 0.15);
   border-color: var(--primary-color);
 }

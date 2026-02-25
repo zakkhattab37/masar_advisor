@@ -1,5 +1,10 @@
 import { Link, useLocation } from 'react-router-dom'
 import { Navbar, Nav, Container } from 'react-bootstrap'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faHome, faMapMarkerAlt, faRoute, faMapMarkedAlt,
+  faCog, faBell, faQuestionCircle, faPhone
+} from '@fortawesome/free-solid-svg-icons'
 import logo from '../assets/images/logo.png'
 import logo_text from '../assets/images/logo_text.png'
 import './NavBar.css'
@@ -8,24 +13,25 @@ function NavBar({ onToggleSidebar, sidebarOpen }) {
   const location = useLocation()
 
   const navItems = [
-    { path: '/', label: 'Home', icon: '' },
-    { path: '/saved-places', label: 'Saved Places', icon: '' },
-    { path: '/maps-network', label: 'Route Search', icon: '' },
-    { path: '/empty-route', label: 'Traffic Status', icon: '' },
-    { path: '/admin', label: 'Maps & Networks', icon: '' },
-    { path: '/preference', label: 'Preference', icon: '' }
+    { path: '/',              label: 'Home',         icon: faHome },
+    { path: '/route-search',  label: 'Route Search', icon: faRoute },
+    { path: '/saved-places',  label: 'Saved Places', icon: faMapMarkerAlt },
+    { path: '/maps-network',  label: 'Maps & Network', icon: faMapMarkedAlt },
+    { path: '/admin-login',   label: 'Admin',        icon: faCog },
   ]
 
   return (
     <>
       {/* Top bar */}
-      <div className="top-bar">
+      <div className="top-bar animate__animated animate__slideInDown">
         <Container fluid>
           <div className="d-flex justify-content-between align-items-center">
-            <span className="top-bar-promo">Tell your friends about COGAR Store & Get 30% off for your next order</span>
+            <span className="top-bar-promo">
+              🚇 MASAR Advisor — Smart public transport routing for Cairo commuters
+            </span>
             <div className="top-bar-links">
-              <a href="#help">Need Help?</a>
-              <a href="#contact">Contact Us</a>
+              <a href="#help"><FontAwesomeIcon icon={faQuestionCircle} className="me-1" />Need Help?</a>
+              <a href="#contact"><FontAwesomeIcon icon={faPhone} className="me-1" />Contact Us</a>
             </div>
           </div>
         </Container>
@@ -35,7 +41,7 @@ function NavBar({ onToggleSidebar, sidebarOpen }) {
       <Navbar bg="white" variant="light" expand="lg" className="main-navbar shadow-sm">
         <Container fluid>
           {/* Hamburger Menu Button */}
-          <button 
+          <button
             className={`sidebar-toggle-nav ${sidebarOpen ? 'open' : ''}`}
             onClick={onToggleSidebar}
             aria-label="Toggle Sidebar"
@@ -49,9 +55,9 @@ function NavBar({ onToggleSidebar, sidebarOpen }) {
             <img src={logo} alt="Masar Advisor Logo" className="brand-logo" />
             <img src={logo_text} alt="Masar Advisor" className="brand-text" />
           </Navbar.Brand>
-          
+
           <Navbar.Toggle aria-controls="main-navbar-nav" />
-          
+
           <Navbar.Collapse id="main-navbar-nav">
             <Nav className="ms-auto align-items-center">
               {navItems.map((item) => (
@@ -61,23 +67,16 @@ function NavBar({ onToggleSidebar, sidebarOpen }) {
                   to={item.path}
                   className={`nav-item-link ${location.pathname === item.path ? 'active' : ''}`}
                 >
+                  <FontAwesomeIcon icon={item.icon} className="me-2" />
                   {item.label}
                 </Nav.Link>
               ))}
-              
+
               {/* Action buttons */}
               <div className="navbar-actions">
-                <button className="btn-icon" title="Settings">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <circle cx="12" cy="12" r="3"/>
-                    <path d="M12 1v6m0 6v6m5.2-13.2l-4.2 4.2m0 6l4.2 4.2M23 12h-6m-6 0H1m18.2 5.2l-4.2-4.2m0-6l4.2-4.2"/>
-                  </svg>
-                </button>
                 <button className="btn-icon" title="Notifications">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-                  </svg>
+                  <span className="notif-dot"></span>
+                  <FontAwesomeIcon icon={faBell} size="lg" />
                 </button>
               </div>
             </Nav>

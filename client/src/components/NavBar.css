@@ -1,6 +1,6 @@
 /* Top Bar Styles */
 .top-bar {
-  background: linear-gradient(90deg, #1C74E9 0%, #1E75E9 100%);
+  background: linear-gradient(90deg, var(--color-blue-primary) 0%, var(--color-blue-secondary) 100%);
   color: white;
   padding: 0.5rem 0;
   font-size: 0.875rem;

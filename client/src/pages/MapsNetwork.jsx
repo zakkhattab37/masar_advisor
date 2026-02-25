@@ -1,5 +1,10 @@
 import { useState } from 'react'
 import { Container, Row, Col, Card, Button, ButtonGroup } from 'react-bootstrap'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { 
+  faSubway, faBus, faShuttleVan, faMapMarkerAlt, faRoad, faMap, 
+  faBolt, faTrafficLight, faSatellite, faMountain, faNetworkWired 
+} from '@fortawesome/free-solid-svg-icons'
 import { useOutletContext } from 'react-router-dom'
 import Sidebar from '../components/Sidebar'
 import MapComponent from '../components/MapComponent'
@@ -9,18 +14,18 @@ function MapsNetwork() {
   const { sidebarOpen } = useOutletContext()
   const [selectedLayer, setSelectedLayer] = useState('traffic')
   const [networkMarkers] = useState([
-    { longitude: 31.2357, latitude: 30.0444, label: '🚇', color: '#1C74E9' },
-    { longitude: 31.2500, latitude: 30.0500, label: '🚌', color: '#28a745' },
-    { longitude: 31.2200, latitude: 30.0600, label: '🚐', color: '#ffc107' },
-    { longitude: 31.2400, latitude: 30.0300, label: '📍', color: '#dc3545' },
-    { longitude: 31.2600, latitude: 30.0700, label: '📍', color: '#17a2b8' }
+    { longitude: 31.2357, latitude: 30.0444, label: <FontAwesomeIcon icon={faSubway} />, color: '#1C74E9' },
+    { longitude: 31.2500, latitude: 30.0500, label: <FontAwesomeIcon icon={faBus} />, color: '#3C9C5C' },
+    { longitude: 31.2200, latitude: 30.0600, label: <FontAwesomeIcon icon={faShuttleVan} />, color: '#C37507' },
+    { longitude: 31.2400, latitude: 30.0300, label: <FontAwesomeIcon icon={faMapMarkerAlt} />, color: '#E31C1C' },
+    { longitude: 31.2600, latitude: 30.0700, label: <FontAwesomeIcon icon={faMapMarkerAlt} />, color: '#8CADF1' }
   ])
 
   const networkStats = [
-    { label: 'Active Routes', value: '24', icon: '🛣️' },
-    { label: 'Network Nodes', value: '156', icon: '📍' },
-    { label: 'Coverage Area', value: '450 km²', icon: '🗺️' },
-    { label: 'Avg Speed', value: '45 km/h', icon: '⚡' }
+    { label: 'Active Routes', value: '24', icon: <FontAwesomeIcon icon={faRoad} /> },
+    { label: 'Network Nodes', value: '156', icon: <FontAwesomeIcon icon={faMapMarkerAlt} /> },
+    { label: 'Coverage Area', value: '450 km²', icon: <FontAwesomeIcon icon={faMap} /> },
+    { label: 'Avg Speed', value: '45 km/h', icon: <FontAwesomeIcon icon={faBolt} /> }
   ]
 
   return (
@@ -35,10 +40,10 @@ function MapsNetwork() {
           {/* Main Content */}
           <Col lg={sidebarOpen ? 10 : 12} className={`main-col ${sidebarOpen ? 'main-col-with-sidebar' : 'full-width'}`}>
             <div className="main-content-area">
-              <h1 className="display-5 fw-bold gradient-text mb-2">Maps & Network</h1>
-      <p className="text-secondary mb-4">Explore routes, traffic patterns, and network analytics</p>
+              <h1 className="display-5 fw-bold gradient-text mb-2 animate__animated animate__fadeInDown">Maps & Network</h1>
+      <p className="text-secondary mb-4 animate__animated animate__fadeIn animate__delay-1s">Explore routes, traffic patterns, and network analytics</p>
 
-      <Card className="glass-effect border-0 mb-4">
+      <Card className="glass-effect border-0 mb-4 animate__animated animate__fadeInUp">
         <Card.Body>
           <h5 className="mb-3">Map Layers</h5>
           <ButtonGroup className="flex-wrap">
@@ -46,25 +51,25 @@ function MapsNetwork() {
               variant={selectedLayer === 'traffic' ? 'primary' : 'outline-primary'}
               onClick={() => setSelectedLayer('traffic')}
             >
-              🚦 Traffic
+              <FontAwesomeIcon icon={faTrafficLight} className="me-2" /> Traffic
             </Button>
             <Button 
               variant={selectedLayer === 'satellite' ? 'primary' : 'outline-primary'}
               onClick={() => setSelectedLayer('satellite')}
             >
-              🛰️ Satellite
+              <FontAwesomeIcon icon={faSatellite} className="me-2" /> Satellite
             </Button>
             <Button 
               variant={selectedLayer === 'terrain' ? 'primary' : 'outline-primary'}
               onClick={() => setSelectedLayer('terrain')}
             >
-              ⛰️ Terrain
+              <FontAwesomeIcon icon={faMountain} className="me-2" /> Terrain
             </Button>
             <Button 
               variant={selectedLayer === 'network' ? 'primary' : 'outline-primary'}
               onClick={() => setSelectedLayer('network')}
             >
-              🔗 Network
+              <FontAwesomeIcon icon={faNetworkWired} className="me-2" /> Network
             </Button>
           </ButtonGroup>
         </Card.Body>
@@ -72,7 +77,7 @@ function MapsNetwork() {
 
       <Card className="glass-effect border-0 mb-4">
         <Card.Body>
-          <h5 className="mb-3">🗺️ Cairo Transit Network - {selectedLayer.charAt(0).toUpperCase() + selectedLayer.slice(1)} View</h5>
+          <h5 className="mb-3"><FontAwesomeIcon icon={faMap} className="me-2" /> Cairo Transit Network - {selectedLayer.charAt(0).toUpperCase() + selectedLayer.slice(1)} View</h5>
           <MapComponent 
             center={[31.2357, 30.0444]}
             zoom={12}

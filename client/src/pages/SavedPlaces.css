@@ -93,19 +93,19 @@
 }
 
 .btn-action:hover {
-  background: rgba(104, 209, 233, 0.1);
+  background: rgba(28, 116, 233, 0.1);
   border-color: var(--primary-color);
   color: var(--primary-color);
 }
 
 .btn-danger {
-  color: #ff6b6b;
-  border-color: rgba(255, 107, 107, 0.3);
+  color: var(--color-red);
+  border-color: rgba(227, 28, 28, 0.3);
 }
 
 .btn-danger:hover {
-  background: rgba(255, 107, 107, 0.1);
-  border-color: #ff6b6b;
+  background: rgba(227, 28, 28, 0.1);
+  border-color: var(--color-red);
 }
 
 .empty-state {

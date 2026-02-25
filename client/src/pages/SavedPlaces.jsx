@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Container, Row, Col, Card, Button, Form, Badge } from 'react-bootstrap'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faHome, faBuilding, faCoffee, faMapMarkerAlt, faMap } from '@fortawesome/free-solid-svg-icons'
 import { useOutletContext } from 'react-router-dom'
 import Sidebar from '../components/Sidebar'
 import MapComponent from '../components/MapComponent'
@@ -34,8 +36,8 @@ function SavedPlaces() {
   const placeMarkers = places.map(place => ({
     longitude: place.coordinates.lng,
     latitude: place.coordinates.lat,
-    label: place.category === 'Residence' ? '🏠' : place.category === 'Work' ? '🏛️' : '☕',
-    color: place.category === 'Residence' ? '#1C74E9' : place.category === 'Work' ? '#28a745' : '#ffc107'
+    label: place.category === 'Residence' ? <FontAwesomeIcon icon={faHome} /> : place.category === 'Work' ? <FontAwesomeIcon icon={faBuilding} /> : <FontAwesomeIcon icon={faCoffee} />,
+    color: place.category === 'Residence' ? '#1C74E9' : place.category === 'Work' ? '#3C9C5C' : '#C37507'
   }))
 
   return (
@@ -50,10 +52,10 @@ function SavedPlaces() {
           {/* Main Content */}
           <Col lg={sidebarOpen ? 10 : 12} className={`main-col ${sidebarOpen ? 'main-col-with-sidebar' : 'full-width'}`}>
             <div className="main-content-area">
-              <h1 className="display-5 fw-bold gradient-text mb-2">Saved Places</h1>
-      <p className="text-secondary mb-4">Manage your favorite and frequently visited locations</p>
+              <h1 className="display-5 fw-bold gradient-text mb-2 animate__animated animate__fadeInDown">Saved Places</h1>
+      <p className="text-secondary mb-4 animate__animated animate__fadeIn animate__delay-1s">Manage your favorite and frequently visited locations</p>
 
-      <div className="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+      <div className="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3 animate__animated animate__fadeInLeft">
         <Button variant="primary" size="lg">+ Add New Place</Button>
         <Form.Select className="glass-effect" style={{ maxWidth: '250px' }}>
           <option value="all">All Categories</option>
@@ -74,7 +76,7 @@ function SavedPlaces() {
                   <Badge bg="primary">{place.category}</Badge>
                 </div>
                 <Card.Text className="text-secondary mb-2">
-                  📍 {place.address}
+                  <FontAwesomeIcon icon={faMapMarkerAlt} className="me-2" /> {place.address}
                 </Card.Text>
                 <Card.Text className="text-secondary small mb-3">
                   Lat: {place.coordinates.lat}, Lng: {place.coordinates.lng}
@@ -93,7 +95,7 @@ function SavedPlaces() {
       {/* Map View */}
       <Card className="mt-4 glass-effect border-0">
         <Card.Body>
-          <h5 className="mb-3">🗺️ Saved Places Map</h5>
+          <h5 className="mb-3"><FontAwesomeIcon icon={faMap} className="me-2" /> Saved Places Map</h5>
           <MapComponent 
             center={[31.2357, 30.0444]}
             zoom={12}
@@ -106,7 +108,7 @@ function SavedPlaces() {
       {places.length === 0 && (
         <Card className="glass-effect border-0 text-center py-5">
           <Card.Body>
-            <div style={{ fontSize: '4rem', opacity: 0.5 }}>📍</div>
+            <div style={{ fontSize: '4rem', opacity: 0.5 }}><FontAwesomeIcon icon={faMapMarkerAlt} /></div>
             <Card.Title className="h3 mt-3">No saved places yet</Card.Title>
             <Card.Text className="text-secondary mb-4">
               Start adding your favorite locations to see them here

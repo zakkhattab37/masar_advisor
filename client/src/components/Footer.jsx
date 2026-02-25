@@ -8,7 +8,7 @@ function Footer({ sidebarOpen }) {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className={`main-footer ${sidebarOpen ? 'with-sidebar' : ''}`}>
+    <footer className={`main-footer ${sidebarOpen ? 'with-sidebar' : ''} animate__animated animate__fadeInUp`}>
       <Container>
         <Row className="align-items-start py-4">
           {/* Logo and Description */}

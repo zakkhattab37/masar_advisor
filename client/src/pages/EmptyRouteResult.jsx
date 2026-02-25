@@ -1,4 +1,6 @@
 import { Container, Card, Button, Row, Col } from 'react-bootstrap'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faBan, faSearch, faCog, faMapMarkerAlt, faMap } from '@fortawesome/free-solid-svg-icons'
 import './EmptyRouteResult.css'
 
 function EmptyRouteResult() {
@@ -9,7 +11,9 @@ function EmptyRouteResult() {
 
       <Card className="glass-effect border-0 mx-auto" style={{ maxWidth: '800px' }}>
         <Card.Body className="text-center p-5">
-          <div style={{ fontSize: '6rem', opacity: 0.6 }}>🚫</div>
+          <div style={{ fontSize: '6rem', opacity: 0.6 }}>
+            <FontAwesomeIcon icon={faBan} />
+          </div>
           <h2 className="h3 mb-3">No Route Found</h2>
           <p className="text-secondary mb-4">
             We couldn't find a route matching your criteria. This could be because:
@@ -39,7 +43,7 @@ function EmptyRouteResult() {
             <Col xs={6} md={3}>
               <Card className="glass-effect border-0 h-100">
                 <Card.Body className="text-center">
-                  <div style={{ fontSize: '2.5rem' }}>🔍</div>
+                  <div style={{ fontSize: '2.5rem' }}><FontAwesomeIcon icon={faSearch} /></div>
                   <Card.Text className="small mt-2">Try a different destination</Card.Text>
                 </Card.Body>
               </Card>
@@ -47,7 +51,7 @@ function EmptyRouteResult() {
             <Col xs={6} md={3}>
               <Card className="glass-effect border-0 h-100">
                 <Card.Body className="text-center">
-                  <div style={{ fontSize: '2.5rem' }}>⚙️</div>
+                  <div style={{ fontSize: '2.5rem' }}><FontAwesomeIcon icon={faCog} /></div>
                   <Card.Text className="small mt-2">Adjust your search filters</Card.Text>
                 </Card.Body>
               </Card>
@@ -55,7 +59,7 @@ function EmptyRouteResult() {
             <Col xs={6} md={3}>
               <Card className="glass-effect border-0 h-100">
                 <Card.Body className="text-center">
-                  <div style={{ fontSize: '2.5rem' }}>📍</div>
+                  <div style={{ fontSize: '2.5rem' }}><FontAwesomeIcon icon={faMapMarkerAlt} /></div>
                   <Card.Text className="small mt-2">Check saved places</Card.Text>
                 </Card.Body>
               </Card>
@@ -63,7 +67,7 @@ function EmptyRouteResult() {
             <Col xs={6} md={3}>
               <Card className="glass-effect border-0 h-100">
                 <Card.Body className="text-center">
-                  <div style={{ fontSize: '2.5rem' }}>🗺️</div>
+                  <div style={{ fontSize: '2.5rem' }}><FontAwesomeIcon icon={faMap} /></div>
                   <Card.Text className="small mt-2">Explore the map</Card.Text>
                 </Card.Body>
               </Card>
