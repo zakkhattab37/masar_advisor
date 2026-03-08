@@ -1,16 +1,24 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Navbar, Nav, Container } from 'react-bootstrap'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faHome, faMapMarkerAlt, faRoute, faMapMarkedAlt,
-  faCog, faBell, faQuestionCircle, faPhone
+  faCog, faBell, faQuestionCircle, faPhone, faSignInAlt, faSignOutAlt, faUserCircle
 } from '@fortawesome/free-solid-svg-icons'
 import logo from '../assets/images/logo.png'
 import logo_text from '../assets/images/logo_text.png'
+import { useAuth } from '../context/AuthContext'
 import './NavBar.css'
 
 function NavBar({ onToggleSidebar, sidebarOpen }) {
   const location = useLocation()
+  const navigate = useNavigate()
+  const { user, logout } = useAuth()
+
+  const handleLogout = () => {
+    logout()
+    navigate('/')
+  }
 
   const navItems = [
     { path: '/',              label: 'Home',         icon: faHome },
@@ -78,6 +86,18 @@ function NavBar({ onToggleSidebar, sidebarOpen }) {
                   <span className="notif-dot"></span>
                   <FontAwesomeIcon icon={faBell} size="lg" />
                 </button>
+
+                {user ? (
+                  <button className="navbar-login-btn logout" onClick={handleLogout} title={`Logout (${user.name || user.email})`}>
+                    <FontAwesomeIcon icon={faSignOutAlt} className="me-1" />
+                    Logout
+                  </button>
+                ) : (
+                  <Link to="/login" className="navbar-login-btn">
+                    <FontAwesomeIcon icon={faSignInAlt} className="me-1" />
+                    Login
+                  </Link>
+                )}
               </div>
             </Nav>
           </Navbar.Collapse>

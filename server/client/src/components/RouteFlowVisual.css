@@ -1,0 +1,113 @@
+.route-flow {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.route-flow__title {
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Track: horizontal scroll on mobile, wraps on desktop */
+.route-flow__track {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  background: #f9fafc;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e8ecf5;
+  overflow-x: auto;
+}
+
+.route-flow__segment {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: nowrap;
+}
+
+/* Node (stop/origin/destination) */
+.route-flow__node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+  max-width: 90px;
+}
+
+.route-flow__node-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.route-flow__node--origin .route-flow__node-dot {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #1C74E9;
+  background: white !important;
+}
+
+.route-flow__node--dest .route-flow__node-dot {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #E31C1C;
+}
+
+.route-flow__node--transfer .route-flow__node-dot {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #ff9800;
+  background: white !important;
+}
+
+.route-flow__node-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #444;
+  text-align: center;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Segment bar (the transport section between stops) */
+.route-flow__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+  border: 1.5px solid;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .route-flow__track {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .route-flow__segment {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .route-flow__node {
+    flex-direction: row;
+    max-width: 100%;
+    gap: 0.5rem;
+  }
+}

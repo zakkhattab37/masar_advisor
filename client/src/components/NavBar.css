@@ -147,6 +147,46 @@
   color: var(--color-blue-primary);
 }
 
+/* Login / Logout Button */
+.navbar-login-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.42rem 1.1rem;
+  background: var(--color-blue-primary, rgb(15, 158, 154));
+  color: #fff !important;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 50px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.25s, transform 0.15s, box-shadow 0.25s;
+  box-shadow: 0 2px 8px rgba(15, 158, 154, 0.25);
+  white-space: nowrap;
+}
+
+.navbar-login-btn:hover {
+  background: transparent;
+  border-color: var(--color-blue-primary, rgb(15, 158, 154));
+  color: var(--color-blue-primary, rgb(15, 158, 154)) !important;
+  box-shadow: none;
+  transform: translateY(-1px);
+}
+
+.navbar-login-btn.logout {
+  background: transparent;
+  border-color: #dc3545;
+  color: #dc3545 !important;
+  box-shadow: none;
+}
+
+.navbar-login-btn.logout:hover {
+  background: #dc3545;
+  color: #fff !important;
+  transform: translateY(-1px);
+}
+
 /* Responsive */
 @media (max-width: 991px) {
   .top-bar {

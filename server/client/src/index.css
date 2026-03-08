@@ -1,0 +1,160 @@
+:root {
+  /* Defined Color Palette */
+  --color-blue-primary: #1C74E9;
+  --color-blue-secondary: #1E75E9;
+  --color-green: #3C9C5C;
+  --color-gray: #65758B;
+  --color-blue-light: #8CADF1;
+  --color-orange: #C37507;
+  --color-red: #E31C1C;
+  --color-gradient-light: linear-gradient(135deg, #EAF0F8 0%, #F2F4F8 100%);
+
+  /* Theme Mappings */
+  --primary-color: var(--color-blue-primary);
+  --secondary-color: var(--color-blue-secondary);
+  --background-dark: #FFFFFF;
+  --background-light: #F8F9FA;
+  --text-primary: #222222;
+  --text-secondary: var(--color-gray);
+  --border-color: rgba(28, 116, 233, 0.18);
+  --glass-bg: rgba(255, 255, 255, 0.97);
+
+  /* Bootstrap overrides */
+  --bs-primary: var(--color-blue-primary);
+  --bs-primary-rgb: 28, 116, 233;
+  --bs-secondary: var(--color-blue-secondary);
+  --bs-dark: #1a1a2e;
+  --bs-body-bg: #F5F7FB;
+  --bs-body-color: var(--text-primary);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--color-gradient-light) !important;
+  color: var(--text-primary) !important;
+  min-height: 100vh;
+}
+
+h1, h2 {
+  font-family: 'Public Sans', 'Inter', sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 800;
+  font-style: normal;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Gradient text utility ── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glass effect utility ── */
+.glass-effect {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color) !important;
+}
+
+/* ── Bootstrap overrides ── */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+  border: none !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 20px rgba(28, 116, 233, 0.3) !important;
+}
+
+.card {
+  transition: all 0.3s ease;
+  border-radius: 12px !important;
+}
+
+.card:hover {
+  box-shadow: 0 8px 24px rgba(28, 116, 233, 0.1) !important;
+}
+
+.form-control, .form-select {
+  background: #FFFFFF !important;
+  border: 1.5px solid #e0e0e0 !important;
+  color: var(--text-primary) !important;
+  border-radius: 8px !important;
+}
+
+.form-control:focus, .form-select:focus {
+  background: #FFFFFF !important;
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 3px rgba(28, 116, 233, 0.12) !important;
+  color: var(--text-primary) !important;
+}
+
+.form-control::placeholder {
+  color: #aaa !important;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+  color: var(--text-secondary) !important;
+  transition: all 0.3s ease;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+  color: var(--primary-color) !important;
+}
+
+.navbar-dark .navbar-nav .nav-link.active {
+  color: white !important;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-radius: 6px;
+  padding: 0.5rem 1rem !important;
+}
+
+.list-group-item {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+/* ── Page fade-in animation ── */
+.main-content {
+  animation: pageFadeIn 0.35s ease;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Scroll smoothing ── */
+html { scroll-behavior: smooth; }
+
+/* ── Mobile responsiveness utilities ── */
+@media (max-width: 576px) {
+  h1.display-5 { font-size: 1.75rem !important; }
+  h1.display-6 { font-size: 1.5rem !important; }
+}
+
+@media (max-width: 768px) {
+  .card { border-radius: 10px !important; }
+}

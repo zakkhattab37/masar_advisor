@@ -12,6 +12,9 @@ router.get('/routes', adminController.getRoutes);
 router.post('/routes', adminController.createRoute);
 router.put('/routes/:id', adminController.updateRoute);
 router.delete('/routes/:id', adminController.deleteRoute);
+router.get('/activity', adminController.getActivity);
 router.get('/users', adminController.getUsers);
+router.put('/users/:id', adminController.updateUser);
+router.delete('/users/:id', adminController.deleteUser);
 
 module.exports = router;

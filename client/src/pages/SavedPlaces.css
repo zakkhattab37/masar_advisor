@@ -1,142 +1,293 @@
-.page-description {
-  color: var(--text-secondary);
-  font-size: 1.1rem;
-  margin-bottom: 2rem;
+/* ── Saved Places page ───────────────────────────────── */
+
+/* Pin pulse animation */
+@keyframes pin-pulse {
+  0%   { transform: scale(1);   opacity: 0.4; }
+  50%  { transform: scale(2.2); opacity: 0.08; }
+  100% { transform: scale(1);   opacity: 0.4; }
 }
 
-.places-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 2rem;
-  flex-wrap: wrap;
-  gap: 1rem;
+/* ── Search results dropdown ────────────────────────── */
+.sp-search-results {
+  position: absolute;
+  z-index: 1100;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  max-height: 250px;
+  overflow-y: auto;
+  width: calc(100% - 2px);
 }
 
-.filter-controls {
-  display: flex;
-  gap: 1rem;
-}
-
-.filter-select {
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-primary);
+.sp-search-item {
+  padding: 10px 14px;
   cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.filter-select:focus {
-  outline: none;
-  border-color: var(--primary-color);
-}
-
-.places-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 1.5rem;
-}
-
-.place-card {
-  padding: 1.5rem;
-}
-
-.place-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: start;
-  margin-bottom: 1rem;
-}
-
-.place-header h3 {
-  font-size: 1.25rem;
-  color: var(--text-primary);
-}
-
-.place-category {
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-  color: white;
-  padding: 0.25rem 0.75rem;
-  border-radius: 12px;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-.place-address {
-  color: var(--text-secondary);
-  margin-bottom: 0.5rem;
-}
-
-.place-coordinates {
-  color: var(--text-secondary);
+  border-bottom: 1px solid #f1f1f1;
+  transition: background 0.15s;
   font-size: 0.85rem;
-  margin-bottom: 1rem;
 }
 
-.place-actions {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
+.sp-search-item:hover {
+  background: #f0f5ff;
+  color: #1C74E9;
 }
 
-.btn-action {
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-primary);
+.sp-search-item:last-child { border-bottom: none; }
+
+/* ── Save panel ─────────────────────────────────────── */
+.sp-save-panel {
+  border-left: 4px solid #E31C1C !important;
+}
+
+.sp-resolved-address {
+  background: #f8f9ff;
+  border: 1px solid #e8ecf8;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  min-height: 40px;
+}
+
+/* ── Category filter buttons ────────────────────────── */
+.sp-cat-btn {
+  padding: 4px 10px;
+  border: 1px solid #dee2e6;
+  border-radius: 20px;
+  background: #fff;
+  color: #495057;
+  font-size: 0.78rem;
   cursor: pointer;
-  transition: all 0.3s ease;
-  font-size: 0.875rem;
+  transition: all 0.2s;
+  white-space: nowrap;
 }
 
-.btn-action:hover {
-  background: rgba(28, 116, 233, 0.1);
-  border-color: var(--primary-color);
-  color: var(--primary-color);
+.sp-cat-btn:hover {
+  background: #f0f5ff;
+  border-color: #1C74E9;
+  color: #1C74E9;
 }
 
-.btn-danger {
-  color: var(--color-red);
-  border-color: rgba(227, 28, 28, 0.3);
+.sp-cat-btn--active {
+  background: #1C74E9 !important;
+  color: #fff !important;
+  border-color: #1C74E9 !important;
 }
 
-.btn-danger:hover {
-  background: rgba(227, 28, 28, 0.1);
-  border-color: var(--color-red);
+/* ── Scrollable cards column ────────────────────────── */
+.sp-cards-scroll {
+  max-height: 680px;
+  overflow-y: auto;
+  padding-right: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: #1C74E9 #f1f1f1;
 }
 
-.empty-state {
-  text-align: center;
-  padding: 4rem 2rem;
+.sp-cards-scroll::-webkit-scrollbar       { width: 5px; }
+.sp-cards-scroll::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+.sp-cards-scroll::-webkit-scrollbar-thumb { background: #1C74E9; border-radius: 10px; }
+
+/* ── Place card ─────────────────────────────────────── */
+.sp-place-card {
+  border-radius: 12px !important;
+  transition: transform 0.18s, box-shadow 0.18s;
 }
 
-.empty-icon {
-  font-size: 4rem;
-  margin-bottom: 1rem;
-  opacity: 0.5;
+.sp-place-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(28, 116, 233, 0.13) !important;
 }
 
-.empty-state h3 {
-  font-size: 1.5rem;
-  margin-bottom: 0.5rem;
-  color: var(--text-primary);
+.sp-place-card--focused {
+  box-shadow: 0 0 0 2px #1C74E9, 0 6px 24px rgba(28, 116, 233, 0.2) !important;
 }
 
-.empty-state p {
-  color: var(--text-secondary);
-  margin-bottom: 2rem;
+/* ── Place icon circle ──────────────────────────────── */
+.sp-place-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1rem;
 }
 
-@media (max-width: 768px) {
-  .places-actions {
-    flex-direction: column;
-    align-items: stretch;
+/* ── Delete button ──────────────────────────────────── */
+.sp-delete-btn {
+  background: none;
+  border: none;
+  color: #ccc;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+  flex-shrink: 0;
+}
+
+.sp-delete-btn:hover {
+  color: #E31C1C;
+  background: #fdeaea;
+}
+
+/* ── Map hint ───────────────────────────────────────── */
+.sp-map-hint {
+  font-size: 0.82rem;
+  padding: 6px 10px;
+  background: #f0f5ff;
+  border-radius: 8px;
+  border: 1px solid #dde8ff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── Leaflet popup fix ──────────────────────────────── */
+.leaflet-popup-content {
+  margin: 10px 14px;
+  font-size: 0.85rem;
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 992px) {
+  .sp-cards-scroll {
+    max-height: 400px;
   }
+}
 
-  .places-grid {
-    grid-template-columns: 1fr;
-  }
+/* ── Trip planner ─────────────────────────────────────── */
+
+/* Banner inside map card */
+.sp-trip-banner {
+  background: #e8f5ee;
+  border: 1px solid #b8e0c8;
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  font-size: 0.85rem;
+  color: #3C9C5C;
+}
+
+/* Trip panel (right column) */
+.sp-trip-panel { border-top: 3px solid #3C9C5C !important; }
+
+/* Swap button */
+.sp-trip-swap-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: #f0f5ff;
+  border: 1.5px solid #1C74E9;
+  color: #1C74E9;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 0.95rem;
+  transition: all 0.2s;
+}
+.sp-trip-swap-btn:hover { background: #1C74E9; color: #fff; transform: rotate(90deg); }
+
+/* Quick-set buttons on cards */
+.sp-trip-set-btn {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  border: 1px solid #dee2e6;
+  background: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.15s;
+}
+.sp-trip-set-btn:hover { transform: scale(1.15); }
+
+/* Card highlight for FROM / TO */
+.sp-place-card--from { border-left: 4px solid #22c55e !important; background: #f0fdf4 !important; }
+.sp-place-card--to   { border-left: 4px solid #ef4444 !important; background: #fff5f5 !important; }
+
+/* Trip result card */
+.sp-trip-result { border-top: 3px solid #1C74E9 !important; }
+
+.sp-trip-route-label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+.sp-trip-point { font-weight: 700; }
+.sp-trip-point--from { color: #22c55e; }
+.sp-trip-point--to   { color: #ef4444; }
+
+.sp-trip-stats {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 0;
+  border-top: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.sp-trip-stat {
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Turn-by-turn */
+.sp-trip-instructions { max-height: 200px; overflow-y: auto; }
+.sp-trip-step {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 0.6rem;
+}
+.sp-step-num {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: #1C74E9;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.sp-step-text { color: #444; line-height: 1.4; }
+
+/* ── Map-click status (trip panel) ─────────────────────── */
+.sp-trip-click-status {
+  background: #f8f9ff;
+  border: 1px solid #e8ecf8;
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+}
+
+.sp-trip-click-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: #f0f0f0;
+  color: #999;
+  border: 1px solid #dee2e6;
+}
+.sp-trip-click-tag--set         { background: #e8f5ee; color: #3C9C5C; border-color: #b8e0c8; font-weight: 600; }
+.sp-trip-click-tag--set.sp-trip-click-tag--to { background: #fdeaea; color: #e31c1c; border-color: #f9c0c0; }
+
+/* "or via saved places" divider */
+.sp-trip-divider {
+  display: flex;
+  align-items: center;
+  font-size: 0.72rem;
+  color: #aaa;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.85rem;
+  gap: 8px;
+}
+.sp-trip-divider::before,
+.sp-trip-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #dee2e6;
 }

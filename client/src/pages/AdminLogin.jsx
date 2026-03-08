@@ -1,38 +1,48 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faShieldAlt, faUser, faLock, faEye, faEyeSlash, faSpinner, faExclamationTriangle } from '@fortawesome/free-solid-svg-icons'
+import { faShieldAlt, faEnvelope, faLock, faEye, faEyeSlash, faSpinner, faExclamationTriangle } from '@fortawesome/free-solid-svg-icons'
 import logo from '../assets/images/logo.png'
 import logo_text from '../assets/images/logo_text.png'
+import api from '../api'
+import { useAuth } from '../context/AuthContext'
 import './AdminLogin.css'
 
 function AdminLogin() {
   const navigate = useNavigate()
-  const [username, setUsername] = useState('')
+  const { login } = useAuth()
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [errorKey, setErrorKey] = useState(0)
 
-  const DEMO_USER = 'admin'
-  const DEMO_PASS = 'masar2024'
-
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError('')
 
-    if (!username.trim()) { setError('Username is required.'); setErrorKey(k => k + 1); return }
+    if (!email.trim()) { setError('Email is required.'); setErrorKey(k => k + 1); return }
     if (!password.trim()) { setError('Password is required.'); setErrorKey(k => k + 1); return }
 
     setLoading(true)
-    await new Promise(r => setTimeout(r, 1000))
+    try {
+      const res = await api.post('/auth/login', { email, password })
+      const { token, user } = res.data
 
-    if (username === DEMO_USER && password === DEMO_PASS) {
+      if (user.role !== 'admin') {
+        setError('Access denied. Admin accounts only.')
+        setErrorKey(k => k + 1)
+        setLoading(false)
+        return
+      }
+
+      login(token, user)
       navigate('/admin')
-    } else {
+    } catch (err) {
       setLoading(false)
-      setError('Invalid credentials. Try admin / masar2024')
+      const msg = err.response?.data?.error || 'Login failed. Please try again.'
+      setError(msg)
       setErrorKey(k => k + 1)
     }
   }
@@ -64,17 +74,17 @@ function AdminLogin() {
 
         <form onSubmit={handleSubmit} className="admin-login__form animate__animated animate__fadeInUp animate__delay-1s" noValidate>
           <div className="admin-login__field">
-            <label htmlFor="adminUsername">Username</label>
+            <label htmlFor="adminEmail">Email</label>
             <div className="admin-login__input-wrap">
-              <FontAwesomeIcon icon={faUser} className="admin-login__input-icon" />
+              <FontAwesomeIcon icon={faEnvelope} className="admin-login__input-icon" />
               <input
-                id="adminUsername"
-                type="text"
+                id="adminEmail"
+                type="email"
                 className="admin-login__input"
-                placeholder="Enter admin username"
-                value={username}
-                onChange={e => setUsername(e.target.value)}
-                autoComplete="username"
+                placeholder="Enter admin email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                autoComplete="email"
                 disabled={loading}
               />
             </div>
@@ -105,10 +115,6 @@ function AdminLogin() {
             {loading ? 'Signing In…' : 'Sign In to Admin Panel'}
           </button>
         </form>
-
-        <div className="admin-login__hint animate__animated animate__fadeIn animate__delay-2s">
-          Demo: <code>admin</code> / <code>masar2024</code>
-        </div>
 
         <Link to="/" className="admin-login__back animate__animated animate__fadeIn animate__delay-2s">← Back to MASAR Advisor</Link>
       </div>
